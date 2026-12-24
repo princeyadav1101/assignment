@@ -25,3 +25,19 @@
 **Cause:** Each copy of the server kept its own count in memory. A new or restarted copy started from zero.
 
 **Fix:** The count now comes from the database, using the India date.
+
+## 3. The leads list was very slow
+
+**How it was found:** With an AI tool, we read the leads list code and saw database queries inside a loop. A test counted the queries.
+
+**Cause:** The app made two extra queries for every lead. With 400 leads, that is about 800 queries.
+
+**Fix:** One query now gets everything. An index was also added to make counting notes faster.
+
+## 4. A sales manager could see Accounts leads
+
+**How it was found:** With an AI tool, we checked the access rules and every page that opens a lead. We added a test with a sales manager.
+
+**Cause:** Managers were treated like admins and could see every lead. Also, opening a lead or adding a note did not check access.
+
+**Fix:** Managers now see only their team's leads. Opening a lead and adding a note use the same rule.
