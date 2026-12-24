@@ -7,3 +7,12 @@
 **Cause:** Node 22 does not treat `test/` as a directory to search; it tried to load it as a file.
 
 **Fix:** Use `node --test`, which finds the test files itself.
+
+
+## 1. Late-night leads were missing from the summary
+
+**How it was found:** With an AI tool, we read the summary code and added a test with the server clock set to UTC. The test failed.
+
+**Cause:** The start of the day did not say it was India time. The live server uses UTC, so leads from 12:00 AM to 5:29 AM were missed.
+
+**Fix:** The start time now says India time (+05:30). The README was corrected too.
