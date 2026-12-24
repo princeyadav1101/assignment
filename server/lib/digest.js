@@ -1,13 +1,11 @@
-const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+import { istDate, istDayRange } from './time.js';
+
 const SALES_HEAD = 'sales-head@leaddesk.example';
 
 // The daily summary covers "yesterday" in India (IST).
 export function digestWindow(now = new Date()) {
-  const ymd = new Date(now.getTime() - 24 * 60 * 60 * 1000 + IST_OFFSET_MS).toISOString().slice(0, 10);
-  // State the offset: the server clock is UTC on Lambda, whatever the region.
-  const start = new Date(`${ymd}T00:00:00+05:30`);
-  const end = new Date(`${ymd}T23:59:59.999+05:30`);
-  return { ymd, start, end };
+  const ymd = istDate(new Date(now.getTime() - 24 * 60 * 60 * 1000));
+  return { ymd, ...istDayRange(ymd) };
 }
 
 export async function runDigest(db, mailer, now = new Date()) {
