@@ -40,4 +40,28 @@
 
 **Cause:** Managers were treated like admins and could see every lead. Also, opening a lead or adding a note did not check access.
 
-**Fix:** Managers now see only their team's leads. Opening a lead and adding a note use the same rule.
+**Fix:** Managers now see only their team's leads. Opening a lead and adding a note use the same rule.	
+
+
+## 5. Notes showed up empty
+
+**How it was found:** With an AI tool, we read the database migration files. A test with an old note showed that its text was not copied.
+
+**Cause:** The migration made a new column for note text, but its condition was wrong, so nothing was copied. The old text was still safe.
+
+**Fix:** A new migration copies the old text into the new column. The old migration was not edited because it had already run on the live site. The sample data script was fixed too.
+
+
+## 6. Some leads and thank-you emails came twice
+
+**How it was found:** With an AI tool, we saw that each form had a submission ID that the server never checked. A test sent the same form twice at once.
+
+**Cause:** Each tap on Send made a new lead and a new email.
+
+**Fix:** The database now blocks a repeated submission ID, and only a new lead gets an email. The Send button is turned off while sending. Old duplicates are not deleted. If an email fails, the lead is still saved, but the email is not sent again.
+
+## Noticed but not changed
+
+- There is no real login, so anyone can act as any user.
+- The daily summary link is not protected and shows lead names and emails.
+- The sales head's summary also includes Accounts leads. This should be confirmed.
